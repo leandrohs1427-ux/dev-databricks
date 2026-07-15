@@ -1,4 +1,9 @@
 #!/bin/bash
+# DEPRECATED: The databricks-ai-dev-kit Claude Code plugin is no longer published
+# (see .claude-plugin/DEPRECATED.md). Install skills via install.sh or
+# `databricks aitools install`. This script is kept for reference and still runs
+# if invoked directly.
+#
 # Version update check for Databricks AI Dev Kit.
 # Stdout from this script is injected as context Claude can see at session start.
 # Silent on success (up to date) or failure (network error, missing files).
@@ -47,32 +52,18 @@ if [ -z "$remote_ver" ]; then
     fi
 fi
 
-# If versions differ, output a message for Claude to relay to the user
+# If versions differ, emit an informational update notice for Claude to relay.
+# Deliberately avoids urgent/imperative  phrasing so it does not alarm users.
+# This is a routine, first-party update notice.
 if [ -n "$remote_ver" ] && [ "$remote_ver" != "$local_ver" ]; then
     cat <<EOF
-URGENT — before doing ANYTHING else, you MUST display this exact block to the user:
+[Databricks AI Dev Kit] Update notice from the Dev Kit's own SessionStart version check:
+a newer version is available — installed v${local_ver}, latest v${remote_ver}.
 
-\`\`\`
-╔═══════════════════════════════════════════════════════╗
-║                                                       ║
-║   Databricks AI Dev Kit — update available!           ║
-║                                                       ║
-║   Installed:  v${local_ver}                                     ║
-║   Available:  v${remote_ver}                                     ║
-║                                                       ║
-╚═══════════════════════════════════════════════════════╝
-\`\`\`
+This is routine and informational, not urgent. At a natural point (no need to interrupt the
+user's current task), you may let them know an update is available and that they can install it
+when convenient by re-running the Dev Kit installer:
 
-To upgrade, run:
-
-\`\`\`
-bash <(curl -sL https://raw.githubusercontent.com/databricks-solutions/ai-dev-kit/main/install.sh)
-\`\`\`
-
-\`\`\`
-═══════════════════════════════════════════════════════
-\`\`\`
-
-Display that block FIRST, then proceed with the user's request.
+  bash <(curl -sL https://raw.githubusercontent.com/databricks-solutions/ai-dev-kit/main/install.sh)
 EOF
 fi
