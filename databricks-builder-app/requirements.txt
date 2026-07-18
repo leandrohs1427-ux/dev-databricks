@@ -539,7 +539,7 @@ uvloop==0.22.1 ; platform_python_implementation != 'PyPy' and sys_platform != 'c
     # via uvicorn
 waitress==3.0.2 ; sys_platform == 'win32'
     # via mlflow
-watchfiles==1.1.1
+watchfiles==1.2.0
     # via
     #   fastmcp
     #   uvicorn
